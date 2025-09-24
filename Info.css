@@ -1,0 +1,136 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #87CEEB, #69A7D8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; 
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-20px); }
+}
+
+.container {
+    width: 100%;
+    max-width: 450px; 
+    padding: 20px;
+}
+
+.card-introducao {
+    background-color: #fff;
+    border-radius: 16px; 
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1); 
+    padding: 35px;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    position: relative; 
+    opacity: 0; 
+    animation: fadeIn 0.8s ease-out forwards; 
+}
+
+.container-progresso {
+    width: 100%;
+    height: 8px;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.barra-progresso {
+    height: 100%;
+    background-color: #007bff; 
+    border-radius: 4px;
+    transition: width 0.5s ease-in-out; 
+}
+
+.texto-progresso {
+    position: absolute;
+    top: -25px; 
+    right: 0;
+    font-size: 0.8rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.titulo-cartao {
+    font-size: 2rem; 
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 15px;
+    line-height: 1.2; 
+}
+
+.subtitulo-cartao {
+    font-size: 1.1rem; 
+    color: #555;
+    margin-bottom: 35px;
+    line-height: 1.5;
+}
+
+.texto-principal {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.botao-principal {
+    width: 80%; 
+    max-width: 300px;
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #007bff, #0056b3); 
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    animation: pulse 2s infinite ease-in-out; 
+}
+
+.botao-principal:hover {
+    transform: translateY(-3px) scale(1.01); 
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+    animation: none; 
+}
+
+@media (max-width: 600px) {
+    .card-introducao {
+        padding: 25px;
+    }
+    .titulo-cartao {
+        font-size: 1.7rem;
+    }
+    .subtitulo-cartao {
+        font-size: 1rem;
+    }
+    .texto-principal {
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar</title>
+    <link rel="stylesheet" href="assets/css/Login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/view/assets/css/responsive.css">
+</head>
+
+<body>
+    <div class="container"> 
+        <div class="card" id="login-card">
+            <h1 class="card-title">Entrar</h1>
+            <p class="card-subtitle">
+                Não tem uma conta? <a href="cadastro.html" class="link">Cadastre-se</a>
+            </p>
+            <form id="loginForm" class="card-form">
+                <div class="form-group">
+                    <label for="email" class="sr-only">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Digite seu email" required>
+                </div>
+                <div class="form-group">
+                    <label for="senha" class="sr-only">Senha</label>
+                    <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="remember">
+                        <span class="checkmark"></span>
+                        Lembre-se de mim
+                    </label>
+                    <a href="#" class="link">Esqueceu a senha?</a>
+                </div>
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    <span class="btn-text">Entrar</span>
+                    <span class="btn-loading" style="display: none;">Entrando...</span>
+                </button>
+            </form>
+
+            <div class="divider">
+                <span>Ou</span>
+            </div>
+
+            <div id="botoes_google">
+                <a href="http://localhost:3000/api/auth/google" class="btn btn-social btn-google">
+                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                        <g>
+                            <path fill="#EA4335"
+                                d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.16 13.92 17.06 9.5 24 9.5z">
+                            </path>
+                            <path fill="#4285F4"
+                                d="M46.73 24c0-1.57-.16-3.09-.42-4.56H24v8.52h12.63c-.62 3.86-2.92 7.15-6.69 9.32l6.85 6.85c4.72-4.38 7.5-10.84 7.5-18.13z">
+                            </path>
+                            <path fill="#FBBC05"
+                                d="M9.5 28.5c-1.07-3.29-1.07-6.69 0-9.98l-7.98-6.19C.92 16.49.33 20.12.33 24c0 3.88.59 7.51 1.27 10.19l7.98-6.19z">
+                            </path>
+                            <path fill="#34A853"
+                                d="M24 48c6.47 0 11.96-2.13 15.96-5.75l-6.85-6.85c-3.41 2.37-7.95 3.75-9.11 3.75-7.48 0-13.84-4.04-16.14-9.98l-7.98 6.19C6.51 42.62 14.62 48 24 48z">
+                            </path>
+                            <path fill="none" d="M0 0h48v48H0z"></path>
+                        </g>
+                    </svg>
+                    Continue com Google
+                </a>
+
+                <a href="/api/auth/facebook" class="btn btn-social btn-facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path fill="#1877F2"
+                            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.384H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235V7.47h-1.55c-1.472 0-1.928.913-1.928 1.847v1.847h3.465l-.56 3.47h-2.905v8.384C19.612 23.027 24 18.062 24 12.073z">
+                        </path>
+                    </svg>
+                    Continue com Facebook
+                </a>
+            </div>
+        </div>
+    </div>
+
+ 
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/debug-auth.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const card = document.getElementById('login-card');
+            const form = document.getElementById('loginForm');
+            const loginBtn = document.getElementById('loginBtn');
+            const btnText = loginBtn.querySelector('.btn-text');
+            const btnLoading = loginBtn.querySelector('.btn-loading');
+
+            card.classList.add('fade-in');
+
+            // Inicializar sistema de autenticação
+            await auth.init();
+
+            // Verificar se usuário NÃO está logado (para páginas de login)
+            if (!auth.requireGuest()) {
+                return; // Redirecionamento já foi feito
+            }
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                const email = document.getElementById('email').value;
+                const senha = document.getElementById('senha').value;
+
+             
+                btnText.style.display = 'none';
+                btnLoading.style.display = 'inline';
+                loginBtn.disabled = true;
+
+                try {
+                    const response = await auth.login({ email, senha });
+                    
+                 
+                    card.classList.remove('fade-in');
+                    card.classList.add('fade-out');
+
+                    auth.showMessage('Login realizado com sucesso!', 'success');
+
+                    setTimeout(() => {
+                        window.location.href = 'Home.html';
+                    }, 600);
+            
+            
+                    
+
+
+                    
+        
+                } catch (error) {
+                    auth.showMessage(error.message, 'error');
+                    
+                
+                    btnText.style.display = 'inline';
+                    btnLoading.style.display = 'none';
+                    loginBtn.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkUp - Mensagens</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel=stylesheet href=/assets/css/responsive.css>
+</head>
+
+<body class="flex flex-col lg:flex-row min-h-screen">
+
+    <aside class="barra-lateral-desktop flex flex-col justify-between gap-6" id="barraLateralDesktop">
+        <div class="container-logo-sidebar">
+            <div class="flex justify-center items-center">
+                <div class="bg-[#1877F2] p-3 rounded-full">
+                    <img src="assets/images/logo_semfundo.png" class="w-8 h-8 rounded-full" />
+                </div>
+            </div>
+            <h1 class="texto-logo-sidebar">WORKUP</h1>
+            <nav class="space-y-2">
+                <a href="Home.html" class="item-navegacao-sidebar" onclick="navegarPara('/home')">
+                    <i class="fas fa-home"></i>
+                    <span>Início</span>
+                </a>
+                <a href="#" class="item-navegacao-sidebar ativo" onclick="navegarPara('/mensagens')">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Mensagens</span>
+                </a>
+                <a href="perfil.html" class="item-navegacao-sidebar" onclick="navegarPara('/perfil')">
+                    <i class="fas fa-user"></i>
+                    <span>Perfil</span>
+                </a>
+                <a href="configuracoes.html" class="item-navegacao-sidebar" onclick="navegarPara('/configuracoes')">
+                    <i class="fas fa-cog"></i>
+                    <span>Configurações</span>
+                </a>
+                <a href="Carregamento.html" class="item-navegacao-sidebar" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <button id="alternarSidebarBtn" class="botao-alternar-sidebar hidden lg:flex">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+
+    <div class="flex-1 flex flex-col">
+        <header class="cabecalho-movel lg:hidden">
+            <div class="flex flex-col items-center justify-center text-white text-center px-4">
+                <svg class="w-16 h-16 mb-2" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15H9v-2h2v2zm0-4H9v-2h2v2zm0-4H9V7h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2zm-3-5.5c-.83 0-1.5-.67-1.5-1.5S11.17 6.5 12 6.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM12 12c-2.21 0-4 1.79-4 4h8c0-2.21-1.79-4-4-4z" />
+                </svg>
+                <h1 class="text-xl font-bold uppercase tracking-wider">WORKUP</h1>
+            </div>
+        </header>
+
+        <main class="flex-1 flex">
+            <!-- Lista de conversas -->
+            <div class="w-full lg:w-1/3 border-r border-gray-200 flex flex-col">
+                <div class="p-4 border-b border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-800">Conversas</h2>
+                </div>
+                
+                <div id="conversasList" class="flex-1 overflow-y-auto">
+                    <!-- Conversas serão carregadas aqui -->
+                    <div class="flex items-center justify-center p-8">
+                        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                        <span class="ml-2">Carregando conversas...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Área do chat -->
+            <div class="hidden lg:flex lg:w-2/3 flex-col" id="chatArea">
+                <div class="p-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800" id="chatTitle">Selecione uma conversa</h3>
+                </div>
+                
+                <div id="mensagensContainer" class="flex-1 overflow-y-auto p-4">
+                    <div class="flex items-center justify-center h-full">
+                        <div class="text-center text-gray-500">
+                            <i class="fas fa-comments text-4xl mb-4"></i>
+                            <p>Selecione uma conversa para começar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4 border-t border-gray-200" id="inputArea" style="display: none;">
+                    <form id="mensagemForm" class="flex gap-2">
+                        <input 
+                            type="text" 
+                            id="mensagemInput" 
+                            placeholder="Digite sua mensagem..." 
+                            class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                        <button 
+                            type="submit" 
+                            class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                        >
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Chat mobile -->
+            <div class="lg:hidden w-full" id="chatMobile" style="display: none;">
+                <div class="p-4 border-b border-gray-200 flex items-center">
+                    <button id="voltarBtn" class="mr-3">
+                        <i class="fas fa-arrow-left text-gray-600"></i>
+                    </button>
+                    <h3 class="text-lg font-semibold text-gray-800" id="chatTitleMobile">Chat</h3>
+                </div>
+                
+                <div id="mensagensContainerMobile" class="flex-1 overflow-y-auto p-4 h-96">
+                    <!-- Mensagens serão carregadas aqui -->
+                </div>
+                
+                <div class="p-4 border-t border-gray-200">
+                    <form id="mensagemFormMobile" class="flex gap-2">
+                        <input 
+                            type="text" 
+                            id="mensagemInputMobile" 
+                            placeholder="Digite sua mensagem..." 
+                            class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                        <button 
+                            type="submit" 
+                            class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                        >
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script de autenticação -->
+    <script src="assets/js/auth.js"></script>
+    
+    <script>
+        let conversaAtual = null;
+        let conversas = [];
+        let ws = null;
+
+        // Inicializar quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Página de mensagens carregada');
+            inicializarMensagens();
+        });
+
+        // Event listeners para mudanças de usuário
+        window.addEventListener('userUpdated', function(event) {
+            console.log('👤 Usuário atualizado:', event.detail.user.nome);
+            // Recarregar conversas se necessário
+            if (conversas.length > 0) {
+                carregarConversas();
+            }
+        });
+
+        window.addEventListener('userLoggedOut', function() {
+            console.log('🚪 Usuário deslogado, redirecionando...');
+            window.location.href = '/';
+        });
+
+        function inicializarAreasChat() {
+            // Garantir que apenas uma área de chat seja visível inicialmente
+            const chatArea = document.getElementById('chatArea');
+            const chatMobile = document.getElementById('chatMobile');
+            const inputArea = document.getElementById('inputArea');
+            
+            // Esconder ambas as áreas inicialmente
+            chatArea.classList.add('hidden');
+            chatMobile.style.display = 'none';
+            inputArea.style.display = 'none';
+            
+            console.log('✅ Áreas de chat inicializadas');
+        }
+
+        function conectarWebSocket() {
+            const user = auth.getCurrentUser();
+            if (!user) return;
+
+            ws = new WebSocket(auth.getWebSocketURL());
+
+            ws.onopen = () => {
+                console.log('WebSocket conectado');
+                // Autenticar usuário
+                ws.send(JSON.stringify({
+                    type: 'auth',
+                    userId: user.id
+                }));
+            };
+
+            ws.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    if (data.type === 'new_message' && data.conversa_id === conversaAtual) {
+                        // Recarregar mensagens se estiver na conversa atual
+                        carregarMensagensAtual();
+                    }
+                } catch (error) {
+                    console.error('Erro ao processar mensagem WebSocket:', error);
+                }
+            };
+
+            ws.onclose = () => {
+                console.log('WebSocket desconectado');
+                // Tentar reconectar após 5 segundos
+                setTimeout(conectarWebSocket, 5000);
+            };
+
+            ws.onerror = (error) => {
+                console.error('Erro no WebSocket:', error);
+            };
+        }
+
+        async function carregarMensagensAtual() {
+            if (conversaAtual) {
+                const mensagens = await auth.buscarMensagens(conversaAtual);
+                carregarMensagens(mensagens);
+            }
+        }
+
+        // Inicializar sistema de mensagens
+        async function inicializarMensagens() {
+            try {
+                console.log('🔧 Inicializando sistema de mensagens...');
+                
+                // Inicializar sistema de autenticação
+                await auth.init();
+                
+                // Verificar se usuário está logado
+                if (!auth.requireAuth()) {
+                    return; // Redirecionamento já foi feito
+                }
+
+                console.log('✅ Usuário logado:', auth.getCurrentUser().nome);
+                
+                // Carregar conversas
+                await carregarConversas();
+                
+                // Conectar WebSocket
+                conectarWebSocket();
+                
+                console.log('✅ Sistema de mensagens inicializado');
+                
+            } catch (error) {
+                console.error('❌ Erro ao inicializar mensagens:', error);
+                auth.showMessage('Erro ao inicializar mensagens', 'error');
+            }
+        }
+
+        // Função para carregar conversas com melhor tratamento de dados
+        async function carregarConversas() {
+            try {
+                const user = auth.getCurrentUser();
+                if (!user) {
+                    throw new Error('Usuário não autenticado');
+                }
+
+                console.log('🔍 Carregando conversas para usuário:', user.nome);
+                
+                const conversasData = await auth.buscarConversas(user.id);
+                conversas = conversasData;
+                
+                console.log('📋 Conversas recebidas:', conversas);
+                
+                const container = document.getElementById('conversasList');
+                
+                if (conversas.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-8">
+                            <i class="fas fa-comments text-gray-400 text-4xl mb-4"></i>
+                            <p class="text-gray-500">Nenhuma conversa encontrada.</p>
+                            <p class="text-sm text-gray-400 mt-2">Inicie uma conversa com um profissional!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Renderizar conversas com dados completos
+                container.innerHTML = await Promise.all(conversas.map(async (conversa) => {
+                    try {
+                        // Buscar dados completos dos participantes
+                        const participantesCompletos = await Promise.all(
+                            conversa.participantes.map(async (participante) => {
+                                if (typeof participante === 'string') {
+                                    // Se for apenas ID, buscar dados completos
+                                    return await auth.getUserProfile(participante);
+                                }
+                                return participante;
+                            })
+                        );
+
+                        // Encontrar o outro participante (não o usuário atual)
+                        const outroParticipante = participantesCompletos.find(p => p && p.id !== user.id);
+                        
+                        if (!outroParticipante) {
+                            console.warn('⚠️ Participante não encontrado para conversa:', conversa.id);
+                            return '';
+                        }
+
+                        const outroParticipanteNome = outroParticipante.nome || 'Usuário';
+                        const outroParticipanteFoto = outroParticipante.foto || null;
+                        
+                        return `
+                            <div class="p-4 border-b border-gray-100 hover:bg-gray-50 cursor-pointer transition-colors" 
+                                 onclick="abrirConversa('${conversa.id || conversa._id}')">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="mr-3">
+                                            ${outroParticipanteFoto ? 
+                                                `<img src="${outroParticipanteFoto}" alt="${outroParticipanteNome}" class="w-12 h-12 rounded-full object-cover border-2 border-blue-100">` :
+                                                `<div class="bg-blue-100 p-3 rounded-full w-12 h-12 flex items-center justify-center">
+                                                    <i class="fas fa-user text-blue-600 text-sm"></i>
+                                                </div>`
+                                            }
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-800">${outroParticipanteNome}</h4>
+                                            <p class="text-sm text-gray-500">Clique para abrir</p>
+                                        </div>
+                                    </div>
+                                    ${conversa.mensagens_nao_lidas > 0 ? `
+                                        <span class="bg-red-500 text-white text-xs rounded-full px-2 py-1">
+                                            ${conversa.mensagens_nao_lidas}
+                                        </span>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `;
+                    } catch (error) {
+                        console.error('❌ Erro ao processar conversa:', error);
+                        return '';
+                    }
+                })).then(html => html.filter(h => h !== '').join(''));
+
+            } catch (error) {
+                console.error('❌ Erro ao carregar conversas:', error);
+                document.getElementById('conversasList').innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fas fa-exclamation-triangle text-red-400 text-4xl mb-4"></i>
+                        <p class="text-red-500">Erro ao carregar conversas.</p>
+                        <p class="text-sm text-gray-400 mt-2">${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function abrirConversa(conversaId) {
+            try {
+                console.log('🔍 Abrindo conversa:', conversaId);
+                
+                
+                if (conversaAtual === conversaId) {
+                    console.log('⚠️ Conversa já está aberta');
+                    return;
+                }
+                
+                conversaAtual = conversaId;
+                const mensagens = await auth.buscarMensagens(conversaId);
+                
+                // Encontrar nome do outro participante
+                const user = auth.getCurrentUser();
+                const conversa = conversas.find(c => (c.id == conversaId) || (c._id == conversaId));
+                
+                if (!conversa) {
+                    console.error('❌ Conversa não encontrada na lista');
+                    auth.showMessage('Conversa não encontrada', 'error');
+                    return;
+                }
+                
+                const outroParticipante = conversa.outro_participante || 
+                    (conversa.participante1_id == user.id ? 
+                        conversa.participante2_nome : conversa.participante1_nome) || 'Usuário';
+
+                console.log('👤 Outro participante:', outroParticipante);
+                console.log('📋 Dados da conversa:', conversa);
+
+                // Atualizar títulos
+                document.getElementById('chatTitle').textContent = outroParticipante;
+                document.getElementById('chatTitleMobile').textContent = outroParticipante;
+
+                // Mostrar área do chat
+                const chatArea = document.getElementById('chatArea');
+                const chatMobile = document.getElementById('chatMobile');
+                const inputArea = document.getElementById('inputArea');
+                
+                // Verificar se é mobile ou desktop
+                const isMobile = window.innerWidth < 1024; 
+                
+                if (isMobile) {
+                    // Mobile: esconder desktop, mostrar mobile
+                    chatArea.classList.add('hidden');
+                    chatMobile.style.display = 'block';
+                } else {
+                    // Desktop: mostrar desktop, esconder mobile
+                    chatArea.classList.remove('hidden');
+                    chatMobile.style.display = 'none';
+                }
+                
+                inputArea.style.display = 'block';
+
+               
+                carregarMensagens(mensagens);
+
+                // Marcar mensagens como lidas
+                await auth.marcarMensagensComoLidas(conversaId, user.id);
+                console.log('✅ Mensagens marcadas como lidas');
+
+            } catch (error) {
+                console.error('❌ Erro ao abrir conversa:', error);
+                auth.showMessage('Erro ao abrir conversa', 'error');
+            }
+        }
+
+        function carregarMensagens(mensagens) {
+            const user = auth.getCurrentUser();
+            const container = document.getElementById('mensagensContainer');
+            const containerMobile = document.getElementById('mensagensContainerMobile');
+            
+            console.log('📋 Carregando mensagens:', mensagens);
+            
+            // Renderizar mensagens com dados completos dos usuários
+            Promise.all(mensagens.map(async (mensagem) => {
+                try {
+                    const isOwn = mensagem.remetente_id == user.id;
+                    
+                    // Buscar dados completos do remetente se não estiverem disponíveis
+                    let remetenteNome = mensagem.remetente_nome;
+                    let remetenteFoto = null;
+                    
+                    if (!remetenteNome || remetenteNome === 'undefined') {
+                        const remetente = await auth.getUserProfile(mensagem.remetente_id);
+                        if (remetente) {
+                            remetenteNome = remetente.nome || 'Usuário';
+                            remetenteFoto = remetente.foto || null;
+                        } else {
+                            remetenteNome = 'Usuário';
+                        }
+                    }
+                    
+                    return `
+                        <div class="flex ${isOwn ? 'justify-end' : 'justify-start'} mb-4">
+                            ${!isOwn ? `
+                                <div class="flex items-end mr-2">
+                                    ${remetenteFoto ? 
+                                        `<img src="${remetenteFoto}" alt="${remetenteNome}" class="w-8 h-8 rounded-full object-cover border border-gray-200">` :
+                                        `<div class="bg-gray-200 p-2 rounded-full w-8 h-8 flex items-center justify-center">
+                                            <i class="fas fa-user text-gray-500 text-xs"></i>
+                                        </div>`
+                                    }
+                                </div>
+                            ` : ''}
+                            <div class="max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${isOwn ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-800'}">
+                                ${!isOwn ? `<p class="text-xs text-gray-500 mb-1">${remetenteNome}</p>` : ''}
+                                <p class="text-sm">${mensagem.conteudo}</p>
+                                <p class="text-xs ${isOwn ? 'text-blue-100' : 'text-gray-500'} mt-1">
+                                    ${new Date(mensagem.data_envio).toLocaleTimeString()}
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                } catch (error) {
+                    console.error('❌ Erro ao processar mensagem:', error);
+                    return '';
+                }
+            })).then(mensagensHTML => {
+                const htmlFiltrado = mensagensHTML.filter(h => h !== '').join('');
+                
+                container.innerHTML = htmlFiltrado;
+                if (containerMobile) {
+                    containerMobile.innerHTML = htmlFiltrado;
+                }
+                
+                // Scroll para baixo
+                container.scrollTop = container.scrollHeight;
+                if (containerMobile) {
+                    containerMobile.scrollTop = containerMobile.scrollHeight;
+                }
+            });
+        }
+
+        async function enviarMensagem(e) {
+            e.preventDefault();
+            
+            if (!conversaAtual) {
+                console.log('⚠️ Nenhuma conversa selecionada');
+                return;
+            }
+
+            const input = e.target.querySelector('input');
+            const mensagem = input.value.trim();
+            
+            if (!mensagem) return;
+
+            try {
+                console.log('📤 Enviando mensagem para conversa:', conversaAtual);
+                
+                const user = auth.getCurrentUser();
+                const response = await auth.enviarMensagem(conversaAtual, user.id, mensagem);
+                
+                console.log('✅ Mensagem enviada:', response);
+                
+                // Limpar input
+                input.value = '';
+                
+                // Adicionar mensagem à interface
+                const mensagemHTML = `
+                    <div class="flex justify-end mb-4">
+                        <div class="max-w-xs lg:max-w-md px-4 py-2 rounded-lg bg-blue-600 text-white">
+                            <p class="text-sm">${mensagem}</p>
+                            <p class="text-xs text-blue-100 mt-1">
+                                ${new Date().toLocaleTimeString()}
+                            </p>
+                        </div>
+                    </div>
+                `;
+                
+                const container = document.getElementById('mensagensContainer');
+                const containerMobile = document.getElementById('mensagensContainerMobile');
+                
+                container.insertAdjacentHTML('beforeend', mensagemHTML);
+                if (containerMobile) {
+                    containerMobile.insertAdjacentHTML('beforeend', mensagemHTML);
+                }
+                
+                // Scroll para baixo
+                container.scrollTop = container.scrollHeight;
+                if (containerMobile) {
+                    containerMobile.scrollTop = containerMobile.scrollHeight;
+                }
+                
+            } catch (error) {
+                console.error('❌ Erro ao enviar mensagem:', error);
+                auth.showMessage('Erro ao enviar mensagem', 'error');
+            }
+        }
+
+        function voltarParaLista() {
+            console.log('🔙 Voltando para lista de conversas');
+            
+            // Esconder ambas as áreas de chat
+            document.getElementById('chatMobile').style.display = 'none';
+            document.getElementById('chatArea').classList.add('hidden');
+            document.getElementById('inputArea').style.display = 'none';
+            
+            // Limpar conversa atual
+            conversaAtual = null;
+            
+            // Recarregar conversas para atualizar notificações
+            carregarConversas();
+        }
+
+        // Atualizar conversas a cada 30 segundos
+        setInterval(carregarConversas, 30000);
+
+        // Função para atualizar notificações (para compatibilidade com Home)
+        function atualizarNotificacoes() {
+            // Na página de mensagens, apenas recarregar conversas
+            carregarConversas();
+        }
+
+        // Função para navegação
+        function navegarPara(url) {
+            console.log('🧭 Navegando para:', url);
+            window.location.href = url;
+        }
+
+        // Expor funções para handlers inline
+        window.abrirConversa = abrirConversa;
+
+        // Vincular formulários e botões do chat
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('mensagemForm');
+            const formMobile = document.getElementById('mensagemFormMobile');
+            const voltarBtn = document.getElementById('voltarBtn');
+
+            if (form) form.addEventListener('submit', enviarMensagem);
+            if (formMobile) formMobile.addEventListener('submit', enviarMensagem);
+            if (voltarBtn) voltarBtn.addEventListener('click', voltarParaLista);
+        });
+    </script>
+</body>
+
+</html>

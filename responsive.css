@@ -1,0 +1,118 @@
+/* Global responsive helpers */
+img, video, canvas, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Generic modal sizing for small screens */
+.modal-content {
+  width: min(95vw, 720px);
+}
+
+/* MATCH page refinements without changing structure */
+@media (max-width: 480px) {
+  .timer-circle {
+    width: 56px;
+    height: 56px;
+  }
+  #timer-text {
+    font-size: 13px;
+  }
+  .message-content {
+    max-width: 85% !important;
+    padding: 10px 12px;
+  }
+  .chat-input-area {
+    gap: 8px;
+  }
+  #send-message {
+    width: 40px;
+    height: 40px;
+  }
+  .action-buttons > button {
+    width: 100%;
+  }
+  .profile-header-full {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .modal-body {
+    padding: 20px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .profile-container {
+    max-width: 640px;
+  }
+  .message-content {
+    max-width: 75%;
+  }
+  .action-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .action-buttons > button {
+    flex: 1 1 calc(50% - 12px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .profile-container {
+    max-width: 720px;
+  }
+  .action-buttons {
+    flex-direction: row;
+    gap: 16px;
+  }
+  .action-buttons > button {
+    flex: 1;
+  }
+}
+
+/* Mensagens page layout improvements */
+@media (max-width: 1023px) {
+  /* Make mobile chat fill the viewport height more naturally */
+  #mensagensContainerMobile {
+    height: calc(100dvh - 140px) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Prevent desktop chat from overflowing small viewports */
+  #mensagensContainer {
+    max-height: calc(100vh - 180px);
+  }
+}
+
+/* Defensive: ensure scrollable areas have smooth scrolling */
+#mensagensContainer,
+#mensagensContainerMobile,
+.chat-messages {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Safe-area and sticky input for mobile keyboards */
+.chat-input-area {
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+#inputArea {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  z-index: 10;
+}
+
+#mensagensContainerMobile {
+  padding-bottom: 12px;
+}
+
+/* Extra small screen micro-tweaks */
+@media (max-width: 480px) {
+  .timer-container { top: 8px; right: 8px; }
+  .chat-header { padding: 14px; }
+}

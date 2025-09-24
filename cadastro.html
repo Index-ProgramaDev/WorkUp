@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="assets/css/cadastro.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/view/assets/css/responsive.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card" id="cadastro-card">
+            <header class="card-header">
+                <a href="index.html" class="back-link" aria-label="Voltar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="feather feather-arrow-left">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </a>
+                <h1>Cadastre-se</h1>
+            </header>
+            <form id="cadastroForm" class="card-form">
+                <div class="form-group">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="email@exemplo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="cpf">CPF</label>
+                    <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+                </div>
+                <div class="form-group">
+                    <label for="tipo_usuario">Tipo de Usuário</label>
+                    <select id="tipo_usuario" name="tipo_usuario" required>
+                        <option value="">Selecione o tipo</option>
+                        <option value="comum">Cliente</option>
+                        <option value="profissional">Profissional</option>
+                    </select>
+                </div>
+                <div class="form-group" id="profissaoGroup" style="display: none;">
+                    <label for="profissao">Profissão</label>
+                    <input type="text" id="profissao" name="profissao" placeholder="Sua profissão">
+                </div>
+                <div class="form-group" id="especialidadeGroup" style="display: none;">
+                    <label for="especialidade">Especialidade</label>
+                    <input type="text" id="especialidade" name="especialidade" placeholder="Sua especialidade">
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="senha" name="senha" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password" aria-label="Mostrar/Esconder senha">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="feather feather-eye">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit" id="cadastroBtn">
+                    <span class="btn-text">Cadastrar</span>
+                    <span class="btn-loading" style="display: none;">Cadastrando...</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script de autenticação -->
+    <script src="assets/js/auth.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('cadastroForm');
+            const tipoUsuario = document.getElementById('tipo_usuario');
+            const profissaoGroup = document.getElementById('profissaoGroup');
+            const especialidadeGroup = document.getElementById('especialidadeGroup');
+            const profissao = document.getElementById('profissao');
+            const especialidade = document.getElementById('especialidade');
+            const cadastroBtn = document.getElementById('cadastroBtn');
+            const btnText = cadastroBtn.querySelector('.btn-text');
+            const btnLoading = cadastroBtn.querySelector('.btn-loading');
+            const togglePassword = document.querySelector('.toggle-password');
+            const senhaInput = document.getElementById('senha');
+
+            // Verificar se já está logado
+            if (!auth.requireGuest()) {
+                return; // Redirecionamento já foi feito
+            }
+
+            // Mostrar/ocultar campos de profissão baseado no tipo de usuário
+            tipoUsuario.addEventListener('change', () => {
+                if (tipoUsuario.value === 'profissional') {
+                    profissaoGroup.style.display = 'block';
+                    especialidadeGroup.style.display = 'block';
+                    profissao.required = true;
+                    especialidade.required = true;
+                } else {
+                    profissaoGroup.style.display = 'none';
+                    especialidadeGroup.style.display = 'none';
+                    profissao.required = false;
+                    especialidade.required = false;
+                }
+            });
+
+            // Toggle de visibilidade da senha
+            togglePassword.addEventListener('click', () => {
+                const type = senhaInput.type === 'password' ? 'text' : 'password';
+                senhaInput.type = type;
+                
+                const svg = togglePassword.querySelector('svg');
+                if (type === 'text') {
+                    svg.innerHTML = `
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                    `;
+                } else {
+                    svg.innerHTML = `
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    `;
+                }
+            });
+
+            // Submissão do formulário
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const formData = new FormData(form);
+                const userData = {
+                    nome: formData.get('nome'),
+                    email: formData.get('email'),
+                    cpf: formData.get('cpf'),
+                    senha: formData.get('senha'),
+                    tipo_usuario: formData.get('tipo_usuario'),
+                    profissao: formData.get('profissao') || null,
+                    especialidade: formData.get('especialidade') || null
+                };
+
+                // Mostrar loading
+                btnText.style.display = 'none';
+                btnLoading.style.display = 'inline';
+                cadastroBtn.disabled = true;
+
+                try {
+                    const response = await auth.register(userData);
+                    
+                    auth.showMessage('Cadastro realizado com sucesso!', 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+
+                } catch (error) {
+                    auth.showMessage(error.message, 'error');
+                    
+                    // Restaurar botão
+                    btnText.style.display = 'inline';
+                    btnLoading.style.display = 'none';
+                    cadastroBtn.disabled = false;
+                }
+            });
+        });
+
+    </script>
+</body>
+
+</html> 

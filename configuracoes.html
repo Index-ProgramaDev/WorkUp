@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkUp - Configurações</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/src/view/assets/css/responsive.css">
+</head>
+
+<body class="flex flex-col lg:flex-row min-h-screen">
+
+    <aside class="barra-lateral-desktop flex flex-col justify-between gap-6" id="barraLateralDesktop">
+        <div class="container-logo-sidebar">
+            <div class="flex justify-center items-center">
+                <div class="bg-[#1877F2] p-3 rounded-full">
+                    <img src="/src/view/assets/images/logo_semfundo.png" class="w-8 h-8 rounded-full" />
+                </div>
+            </div>
+            <h1 class="texto-logo-sidebar">WORKUP</h1>
+            <nav class="space-y-2">
+                <a href="Home.html" class="item-navegacao-sidebar" onclick="navegarPara('/home')">
+                    <i class="fas fa-home"></i>
+                    <span>Início</span>
+                </a>
+                <a href="mensagens.html" class="item-navegacao-sidebar" onclick="navegarPara('/mensagens')">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Mensagens</span>
+                </a>
+                <a href="perfil.html" class="item-navegacao-sidebar" onclick="navegarPara('/perfil')">
+                    <i class="fas fa-user"></i>
+                    <span>Perfil</span>
+                </a>
+                <a href="#" class="item-navegacao-sidebar ativo" onclick="navegarPara('/configuracoes')">
+                    <i class="fas fa-cog"></i>
+                    <span>Configurações</span>
+                </a>
+                <a href="#" class="item-navegacao-sidebar" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col">
+        <header class="cabecalho-movel lg:hidden">
+            <div class="flex flex-col items-center justify-center text-white text-center px-4">
+                <svg class="w-16 h-16 mb-2" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15H9v-2h2v2zm0-4H9v-2h2v2zm0-4H9V7h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2zm-3-5.5c-.83 0-1.5-.67-1.5-1.5S11.17 6.5 12 6.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM12 12c-2.21 0-4 1.79-4 4h8c0-2.21-1.79-4-4-4z" />
+                </svg>
+                <h1 class="text-xl font-bold uppercase tracking-wider">WORKUP</h1>
+            </div>
+        </header>
+
+        <main class="p-6">
+            <div class="max-w-2xl mx-auto">
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800 mb-2">Configurações</h1>
+                    <p class="text-gray-600">Gerencie suas preferências e configurações da conta</p>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Notificações -->
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h2 class="text-lg font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-bell mr-2 text-blue-600"></i>
+                            Notificações
+                        </h2>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800">Notificações de mensagens</p>
+                                    <p class="text-sm text-gray-500">Receber alertas de novas mensagens</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800">Notificações de match</p>
+                                    <p class="text-sm text-gray-500">Receber alertas quando alguém iniciar uma conversa</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privacidade -->
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h2 class="text-lg font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-shield-alt mr-2 text-green-600"></i>
+                            Privacidade
+                        </h2>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800">Perfil público</p>
+                                    <p class="text-sm text-gray-500">Permitir que outros usuários vejam seu perfil</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conta -->
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h2 class="text-lg font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-user-cog mr-2 text-purple-600"></i>
+                            Conta
+                        </h2>
+                        <div class="space-y-3">
+                            <button class="w-full text-left p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Alterar senha</p>
+                                        <p class="text-sm text-gray-500">Atualizar sua senha de acesso</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-400"></i>
+                                </div>
+                            </button>
+                            <button class="w-full text-left p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Excluir conta</p>
+                                        <p class="text-sm text-gray-500">Remover permanentemente sua conta</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-400"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sobre -->
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h2 class="text-lg font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-info-circle mr-2 text-orange-600"></i>
+                            Sobre
+                        </h2>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                                <div>
+                                    <p class="font-medium text-gray-800">Versão do app</p>
+                                    <p class="text-sm text-gray-500">1.0.0</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                                <div>
+                                    <p class="font-medium text-gray-800">Termos de uso</p>
+                                    <p class="text-sm text-gray-500">Ler nossos termos de uso</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                                <div>
+                                    <p class="font-medium text-gray-800">Política de privacidade</p>
+                                    <p class="text-sm text-gray-500">Como protegemos seus dados</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script de autenticação -->
+    <script src="assets/js/auth.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verificar se o usuário está logado
+            if (!auth.requireAuth()) {
+                return; // Redirecionamento já foi feito
+            }
+
+            // Funcionalidade de logout
+            document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                auth.logout();
+            });
+        });
+
+        // Função para navegação
+        function navegarPara(url) {
+            console.log('🧭 Navegando para:', url);
+            window.location.href = url;
+        }
+    </script>
+</body>
+
+</html>

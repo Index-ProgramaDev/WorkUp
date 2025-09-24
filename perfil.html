@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkUp - Perfil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="stylesheet" href="assets/css/perfil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel=stylesheet href=/assets/css/responsive.css>
+</head>
+
+<body class="flex flex-col lg:flex-row min-h-screen">
+
+    <aside class="barra-lateral-desktop flex flex-col justify-between gap-6" id="barraLateralDesktop">
+        <div class="container-logo-sidebar">
+            <div class="flex justify-center items-center">
+                <div class="bg-[#1877F2] p-3 rounded-full">
+                    <img src="assets/images/logo_semfundo.png" class="w-8 h-8 rounded-full" />
+                </div>
+            </div>
+            <h1 class="texto-logo-sidebar">WORKUP</h1>
+            <nav class="space-y-2">
+                <a href="Home.html" class="item-navegacao-sidebar" onclick="navegarPara('/home')">
+                    <i class="fas fa-home"></i>
+                    <span>Início</span>
+                </a>
+                <a href="mensagens.html" class="item-navegacao-sidebar" onclick="navegarPara('/mensagens')">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Mensagens</span>
+                </a>
+                <a href="#" class="item-navegacao-sidebar ativo" onclick="navegarPara('/perfil')">
+                    <i class="fas fa-user"></i>
+                    <span>Perfil</span>
+                </a>
+                <a href="configuracoes.html" class="item-navegacao-sidebar" onclick="navegarPara('/configuracoes')">
+                    <i class="fas fa-cog"></i>
+                    <span>Configurações</span>
+                </a>
+                <a href="Carregamento.html" class="item-navegacao-sidebar" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <button id="alternarSidebarBtn" class="botao-alternar-sidebar hidden lg:flex">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+
+    <div class="flex-1 flex flex-col">
+        <header class="cabecalho-movel lg:hidden">
+            <div class="flex flex-col items-center justify-center text-white text-center px-4">
+                <svg class="w-16 h-16 mb-2" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15H9v-2h2v2zm0-4H9v-2h2v2zm0-4H9V7h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2zm-3-5.5c-.83 0-1.5-.67-1.5-1.5S11.17 6.5 12 6.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM12 12c-2.21 0-4 1.79-4 4h8c0-2.21-1.79-4-4-4z" />
+                </svg>
+                <h1 class="text-xl font-bold uppercase tracking-wider">WORKUP</h1>
+            </div>
+        </header>
+
+        <main class="p-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800 mb-2">Meu Perfil</h1>
+                    <p class="text-gray-600">Gerencie suas informações pessoais</p>
+                </div>
+
+                <!-- Modo de Exibição -->
+                <div id="profile-display" class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="relative">
+                            <img id="profile-photo-display" src="assets/images/proflogo.png" alt="Foto de perfil" 
+                                 class="w-24 h-24 rounded-full object-cover border-4 border-blue-100">
+                            <div class="absolute bottom-0 right-0 bg-blue-600 text-white rounded-full p-2">
+                                <i class="fas fa-user text-sm"></i>
+                            </div>
+                        </div>
+                        <div class="ml-6">
+                            <h2 class="text-2xl font-semibold text-gray-800" id="userName">Carregando...</h2>
+                            <p class="text-gray-500" id="userType">Carregando...</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Informações Básicas -->
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-semibold text-gray-800 border-b pb-2">Informações Básicas</h3>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Nome</label>
+                                <p class="text-gray-800" id="nome-display">Carregando...</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <p class="text-gray-800" id="email-display">Carregando...</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Biografia</label>
+                                <p class="text-gray-800" id="biografia-display">Carregando...</p>
+                            </div>
+                        </div>
+
+                        <!-- Informações Profissionais (apenas para profissionais) -->
+                        <div id="profissional-info-display" class="space-y-4" style="display: none;">
+                            <h3 class="text-lg font-semibold text-gray-800 border-b pb-2">Informações Profissionais</h3>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Profissão</label>
+                                <p class="text-gray-800" id="profissao-display">Carregando...</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Área de Atuação</label>
+                                <p class="text-gray-800" id="area-atuacao-display">Carregando...</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Tempo de Experiência</label>
+                                <p class="text-gray-800" id="experiencia-display">Carregando...</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Local de Trabalho</label>
+                                <p class="text-gray-800" id="local-trabalho-display">Carregando...</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Local de Estudo</label>
+                                <p class="text-gray-800" id="local-estudo-display">Carregando...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificados (apenas para profissionais) -->
+                    <div id="certificados-display-section" class="mt-6" style="display: none;">
+                        <h3 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Certificados</h3>
+                        <div id="certificados-display" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                            <!-- Certificados serão carregados aqui -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <button id="edit-profile" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-edit mr-2"></i>
+                            Editar Perfil
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modo de Edição -->
+                <div id="profile-form" class="bg-white rounded-lg shadow-sm p-6" style="display: none;">
+                    <div class="mb-6">
+                        <h2 class="text-xl font-semibold text-gray-800">Editar Perfil</h2>
+                        <p class="text-gray-600">Atualize suas informações pessoais</p>
+                    </div>
+
+                    <form id="edit-profile-form" class="space-y-6">
+                        <!-- Informações Básicas -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <h3 class="text-lg font-semibold text-gray-800 border-b pb-2">Informações Básicas</h3>
+                                
+                                <div>
+                                    <label for="nome" class="block text-sm font-medium text-gray-700 mb-1">Nome *</label>
+                                    <input type="text" id="nome" name="nome" required
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                                    <input type="email" id="email" name="email" required
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label for="biografia" class="block text-sm font-medium text-gray-700 mb-1">Biografia</label>
+                                    <textarea id="biografia" name="biografia" rows="3"
+                                              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                              placeholder="Conte um pouco sobre você..."></textarea>
+                                </div>
+                                
+                                <div>
+                                    <label for="foto" class="block text-sm font-medium text-gray-700 mb-1">Foto de Perfil</label>
+                                    <input type="file" id="foto" name="foto" accept="image/*"
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                            </div>
+
+                            <!-- Informações Profissionais (apenas para profissionais) -->
+                            <div id="profissional-form" class="space-y-4" style="display: none;">
+                                <h3 class="text-lg font-semibold text-gray-800 border-b pb-2">Informações Profissionais</h3>
+                                
+                                <div>
+                                    <label for="profissao" class="block text-sm font-medium text-gray-700 mb-1">Profissão</label>
+                                    <input type="text" id="profissao" name="profissao"
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label for="area_atuacao" class="block text-sm font-medium text-gray-700 mb-1">Área de Atuação</label>
+                                    <input type="text" id="area_atuacao" name="area_atuacao"
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label for="experiencia" class="block text-sm font-medium text-gray-700 mb-1">Tempo de Experiência</label>
+                                    <input type="text" id="experiencia" name="experiencia" placeholder="Ex: 5 anos"
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label for="local_trabalho" class="block text-sm font-medium text-gray-700 mb-1">Local de Trabalho</label>
+                                    <input type="text" id="local_trabalho" name="local_trabalho"
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label for="local_estudo" class="block text-sm font-medium text-gray-700 mb-1">Local de Estudo</label>
+                                    <input type="text" id="local_estudo" name="local_estudo"
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label for="certificados" class="block text-sm font-medium text-gray-700 mb-1">Fotos de Certificados</label>
+                                    <input type="file" id="certificados" name="certificados" accept="image/*" multiple
+                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <p class="text-xs text-gray-500 mt-1">Você pode selecionar múltiplos arquivos</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 pt-6 border-t border-gray-200">
+                            <button type="button" id="save-profile" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                <i class="fas fa-save mr-2"></i>
+                                Salvar Alterações
+                            </button>
+                            <button type="button" id="cancel-edit" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                                <i class="fas fa-times mr-2"></i>
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/perfil.js"></script>
+    
+    <script>
+        // Função para navegação
+        function navegarPara(url) {
+            console.log('🧭 Navegando para:', url);
+            window.location.href = url;
+        }
+    </script>
+</body>
+
+</html>

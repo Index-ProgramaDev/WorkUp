@@ -1,0 +1,368 @@
+/* configuracoes.css */
+
+/* Fonte padrão */
+body, select, button {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Layout principal */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: #ffffff;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0;
+    left: -260px;
+    height: 100%;
+    transition: left 0.3s ease;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sidebar-inner {
+    padding: 20px;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo-circle {
+    width: 50px;
+    height: 50px;
+    background-color: #1E3A8A;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-icon {
+    width: 24px;
+    height: 24px;
+    color: #fff;
+}
+
+.app-title {
+    margin-left: 12px;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #1F2937;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li {
+    margin-bottom: 15px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #4B5563;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-link i {
+    margin-right: 8px;
+}
+
+.nav-link:hover {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.nav-link.active {
+    background-color: #1D4ED8;
+    color: white;
+}
+
+/* Botões da sidebar */
+.sidebar-close, .sidebar-open {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #4B5563;
+    padding: 8px;
+}
+
+.sidebar-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.sidebar-open {
+    display: none;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: none;
+    z-index: 50;
+}
+
+/* Main content */
+.main {
+    flex: 1;
+    margin-left: 0;
+    padding: 20px;
+    transition: margin-left 0.3s ease;
+    min-height: 100vh;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.main-header h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #1F2937;
+}
+
+/* Configurações */
+.settings {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.setting {
+    background-color: #F9FAFB;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.setting h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+.setting p {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    color: #6B7280;
+}
+
+.setting select {
+    padding: 6px 10px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #D1D5DB;
+}
+
+/* Font controls */
+.font-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.font-controls button {
+    background-color: #E5E7EB;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.font-controls button:hover {
+    background-color: #D1D5DB;
+}
+
+.font-controls span {
+    min-width: 50px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Tema toggle */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0;
+    right: 0; bottom: 0;
+    background-color: #ccc;
+    border-radius: 24px;
+    transition: 0.4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.4s;
+}
+
+input:checked + .slider {
+    background-color: #1D4ED8;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* Delete account */
+.delete-setting h3 {
+    color: #B91C1C;
+}
+
+.delete-setting p {
+    color: #B91C1C;
+}
+
+.delete-setting button {
+    background-color: #B91C1C;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.delete-setting button:hover {
+    background-color: #991B1B;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-inner {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+
+.modal-inner h3 {
+    margin-bottom: 15px;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.modal-inner p {
+    margin-bottom: 20px;
+    color: #6B7280;
+}
+
+.modal-actions button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    margin: 0 5px;
+}
+
+.modal-cancel-btn {
+    background-color: #E5E7EB;
+}
+
+.modal-cancel-btn:hover {
+    background-color: #D1D5DB;
+}
+
+.modal-confirm-btn {
+    background-color: #B91C1C;
+    color: white;
+}
+
+.modal-confirm-btn:hover {
+    background-color: #991B1B;
+}
+
+/* Responsividade */
+@media (min-width: 768px) {
+    .sidebar {
+        left: 0;
+        position: relative;
+    }
+
+    .sidebar-open {
+        display: none;
+    }
+
+    .overlay {
+        display: none !important;
+    }
+
+    .main {
+        margin-left: 260px;
+    }
+}

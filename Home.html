@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+ <html lang="pt-br"> 
+
+ <head> 
+     <meta charset="UTF-8"> 
+     <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+     <title>WorkUp - Seja Bem-vindo!</title> 
+     <script src="https://cdn.tailwindcss.com"></script> 
+     <link rel="stylesheet" href="/src/view/assets/css/home.css">
+     <link rel="stylesheet" href="/src/view/assets/css/profissional-modal.css"> 
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" 
+         integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" 
+         crossorigin="anonymous" referrerpolicy="no-referrer" /> 
+     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"> 
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" 
+         crossorigin="anonymous" referrerpolicy="no-referrer" /> 
+     <link rel="stylesheet" href="/src/view/assets/css/responsive.css">
+</head> 
+
+ <body class="flex flex-col lg:flex-row min-h-screen"> 
+
+     <aside class="barra-lateral-desktop flex flex-col justify-between gap-6" id="barraLateralDesktop"> 
+         <div class="container-logo-sidebar"> 
+             <div class="flex justify-center items-center"> 
+                 <div class="bg-[#1877F2] p-3 rounded-full"> 
+                     <img src="/src/view/assets/images/logo_semfundo.png" class="w-8 h-8 rounded-full" /> 
+                 </div> 
+             </div> 
+             <h1 class="texto-logo-sidebar">WORKUP</h1> 
+             <nav class="space-y-2"> 
+                 <a href="#" class="item-navegacao-sidebar ativo" onclick="navegarPara('/home')"> 
+                     <i class="fas fa-home"></i> 
+                     <span>Início</span> 
+                 </a> 
+                 <a href="mensagens.html" class="item-navegacao-sidebar" onclick="navegarPara('/mensagens')"> 
+                     <i class="fas fa-paper-plane"></i> 
+                     <span>Mensagens</span> 
+                     <span id="notificacaoMensagens" class="bg-red-500 text-white text-xs rounded-full px-2 py-1 ml-auto hidden">0</span> 
+                 </a> 
+                 <a href="#" class="item-navegacao-sidebar" onclick="navegarPara('perfil.html')"> 
+                     <i class="fas fa-user"></i> 
+                     <span>Perfil</span> 
+                 </a> 
+                 <a href="configuracoes.html" class="item-navegacao-sidebar" onclick="navegarPara('/configuracoes')"> 
+                     <i class="fas fa-cog"></i> 
+                     <span>Configurações</span> 
+                 </a> 
+                 <a href="#" class="item-navegacao-sidebar" id="logoutBtn"> 
+                     <i class="fas fa-sign-out-alt"></i> 
+                     <span>Sair</span> 
+                 </a> 
+             </nav> 
+         </div> 
+     </aside> 
+
+     <button id="alternarSidebarBtn" class="botao-alternar-sidebar hidden lg:flex"> 
+         <i class="fas fa-chevron-left"></i> 
+     </button> 
+
+     <div class="flex-1 flex flex-col"> 
+         <header class="cabecalho-movel lg:hidden"> 
+             <div class="flex flex-col items-center justify-center text-white text-center px-4 relative"> 
+                 <!-- Botão do menu mobile -->
+                 <button id="mobileMenuBtn" class="absolute top-2 left-4 text-white text-xl" onclick="toggleMobileSidebar()">
+                     <i class="fas fa-bars"></i>
+                 </button>
+                 
+                 <svg class="w-16 h-16 mb-2" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"> 
+                     <path 
+                         d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15H9v-2h2v2zm0-4H9v-2h2v2zm0-4H9V7h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2zm-3-5.5c-.83 0-1.5-.67-1.5-1.5S11.17 6.5 12 6.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM12 12c-2.21 0-4 1.79-4 4h8c0-2.21-1.79-4-4-4z" /> 
+                 </svg> 
+                 <h1 class="text-xl font-bold uppercase tracking-wider">WORKUP</h1> 
+                 <div class="absolute top-2 right-4"> 
+                     <a href="#" onclick="navegarPara('/mensagens')" class="relative"> 
+                         <i class="fas fa-bell text-white text-xl"></i> 
+                         <span id="notificacaoMobile" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-2 py-1 hidden">0</span> 
+                     </a> 
+                 </div> 
+             </div> 
+         </header> 
+
+         <main class="p-6"> 
+             <div class="mb-6"> 
+                 <h1 class="text-2xl font-bold text-gray-800 mb-2">Bem-vindo, <span id="userName">Usuário</span>!</h1> 
+                 <p class="text-gray-600">Encontre os melhores profissionais para seus serviços.</p> 
+             </div> 
+
+             <div class="mb-8"> 
+                 <div class="relative"> 
+                     <input  
+                         type="text"  
+                         id="searchInput"  
+                         placeholder="Buscar por profissão, especialidade ou nome do profissional..."  
+                         class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" 
+                     > 
+                     <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i> 
+                 </div> 
+             </div> 
+
+             <div class="mb-8"> 
+                 <h2 class="text-xl font-semibold text-gray-800 mb-4"> 
+                     <span id="resultTitle">Profissionais em Destaque</span> 
+                     <span id="resultCount" class="text-sm font-normal text-gray-500 ml-2"></span> 
+                 </h2> 
+                 <div id="profissionaisContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"> 
+                     <div class="flex items-center justify-center"> 
+                         <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div> 
+                         <span class="ml-2">Carregando profissionais...</span> 
+                     </div> 
+                 </div> 
+             </div> 
+
+             <div class="bg-gray-800 p-8 rounded-2xl shadow-xl w-full max-w-md mx-auto mb-6">
+                 <h2 class="text-center text-xl font-bold text-white mb-6">
+                     Buscar Profissional por Matches
+                 </h2>
+                 <a href="/src/view/filtro.html">
+                 <button 
+                     class="w-full py-3 px-6 rounded-full 
+                            text-white font-semibold text-lg
+                            bg-gradient-to-r from-blue-500 to-blue-700 
+                            shadow-lg hover:shadow-xl transform hover:-translate-y-1 
+                            transition-all duration-300 ease-in-out
+                            focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-50"
+                     id="searchByCategoryBtn">
+                     BUSCAR PROFISSIONAIS
+                 </button>
+                 </a>
+             </div>
+
+             <!-- Modal do Card Detalhado do Profissional -->
+             <div id="profissionalModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden profissional-modal">
+                 <div class="flex items-center justify-center min-h-screen p-4">
+                     <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto modal-content">
+                         <!-- Header do Modal -->
+                         <div class="flex justify-between items-center p-6 border-b border-gray-200">
+                             <h2 class="text-2xl font-bold text-gray-800">Perfil do Profissional</h2>
+                             <button id="closeModal" class="text-gray-500 hover:text-gray-700 text-2xl transition-colors">
+                                 <i class="fas fa-times"></i>
+                             </button>
+                         </div>
+                         
+                         <!-- Conteúdo do Modal -->
+                         <div id="modalContent" class="p-6">
+                             <!-- Loading -->
+                             <div id="modalLoading" class="flex items-center justify-center py-12">
+                                 <div class="loading-spinner rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+                                 <span class="ml-3 text-gray-600">Carregando perfil...</span>
+                             </div>
+                             
+                             <!-- Conteúdo do Perfil -->
+                             <div id="modalProfile" class="hidden fade-in-up">
+                                 <!-- Informações Básicas -->
+                                 <div class="flex items-start space-x-6 mb-8">
+                                     <div class="profissional-photo">
+                                         <img id="modalProfilePhoto" src="assets/images/proflogo.png" 
+                                              alt="Foto do profissional" 
+                                              class="w-32 h-32 rounded-full object-cover border-4 border-blue-100">
+                                         <div class="verification-badge">
+                                             <i class="fas fa-check text-sm"></i>
+                                         </div>
+                                     </div>
+                                     <div class="flex-1">
+                                         <h3 id="modalName" class="text-2xl font-bold text-gray-800 mb-2">Nome do Profissional</h3>
+                                         <p id="modalProfissao" class="text-lg text-gray-600 mb-2">Profissão</p>
+                                         <p id="modalAreaAtuacao" class="text-gray-500 mb-4">Área de Atuação</p>
+                                         <div class="action-buttons">
+                                             <button id="contactarBtn" class="action-btn primary contact-btn">
+                                                 <i class="fas fa-paper-plane"></i>
+                                                 Enviar Convite
+                                             </button>
+                                         </div>
+                                     </div>
+                                 </div>
+                                 
+                                 <!-- Grid de Informações -->
+                                 <div class="info-grid mb-8">
+                                     <!-- Informações Pessoais -->
+                                     <div class="info-section">
+                                         <h4>Informações Pessoais</h4>
+                                         
+                                         <div class="info-field">
+                                             <label>Email de Contato</label>
+                                             <p id="modalEmail">email@exemplo.com</p>
+                                         </div>
+                                         
+                                         <div class="info-field">
+                                             <label>Biografia</label>
+                                             <p id="modalBiografia">Biografia do profissional...</p>
+                                         </div>
+                                     </div>
+                                     
+                                     <!-- Informações Profissionais -->
+                                     <div class="info-section">
+                                         <h4>Informações Profissionais</h4>
+                                         
+                                         <div class="info-field">
+                                             <label>Tempo de Experiência</label>
+                                             <p id="modalExperiencia">Não informado</p>
+                                         </div>
+                                         
+                                         <div class="info-field">
+                                             <label>Local de Trabalho</label>
+                                             <p id="modalLocalTrabalho">Não informado</p>
+                                         </div>
+                                         
+                                         <div class="info-field">
+                                             <label>Local de Estudo</label>
+                                             <p id="modalLocalEstudo">Não informado</p>
+                                         </div>
+                                     </div>
+                                 </div>
+                                 
+                                 <!-- Certificados -->
+                                 <div class="mb-8">
+                                     <h4 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Certificados</h4>
+                                     <div id="modalCertificados" class="certificates-grid">
+                                         <!-- Certificados serão carregados aqui -->
+                                     </div>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+             </div>
+         </main>
+     </div>
+    
+     <script src="assets/js/auth.js"></script>
+     <script>
+         let ws = null;
+         let searchTimeout = null;
+    
+         // Inicializar página Home
+         async function inicializarHome() {
+             try {
+                 console.log('🔧 Inicializando página Home...');
+                 
+                 // Inicializar sistema de autenticação
+                 await auth.init();
+                 
+                 // Verificar se usuário está logado
+                 if (!auth.requireAuth()) {
+                     return; // Redirecionamento já foi feito
+                 }
+
+                 const user = auth.getCurrentUser();
+                 console.log('✅ Usuário logado:', user.nome);
+                 
+                 // Atualizar nome do usuário na interface
+                 document.getElementById('userName').textContent = user.nome;
+                 
+                 // Carregar profissionais
+                 await carregarProfissionais();
+                 
+                 // Conectar WebSocket
+                 conectarWebSocket();
+                 
+                 // Configurar event listeners
+                 configurarEventListeners();
+                 
+                 console.log('✅ Página Home inicializada');
+                 
+             } catch (error) {
+                 console.error('❌ Erro ao inicializar Home:', error);
+                 auth.showMessage('Erro ao inicializar página', 'error');
+             }
+         }
+
+         // Função para toggle da sidebar mobile
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('barraLateralDesktop');
+            sidebar.classList.toggle('show');
+        }
+
+        // Configurar event listeners
+        function configurarEventListeners() {
+            // Funcionalidade de logout
+            document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                auth.logout();
+            });
+
+             // Busca de profissionais
+             const searchInput = document.getElementById('searchInput');
+             let searchTimeout;
+             
+             searchInput.addEventListener('input', (e) => {
+                 clearTimeout(searchTimeout);
+                 const query = e.target.value.trim();
+                 
+                 if (query.length >= 2) {
+                     searchTimeout = setTimeout(() => {
+                         buscarProfissionais(query);
+                     }, 500);
+                 } else if (query.length === 0) {
+                     carregarProfissionais();
+                 }
+             });
+
+             // Listener para redimensionamento da janela
+             window.addEventListener('resize', () => {
+                 const sidebar = document.getElementById('barraLateralDesktop');
+                 const toggleBtn = document.getElementById('alternarSidebarBtn');
+                 
+                 if (window.innerWidth < 1024) {
+                     sidebar.classList.add('hidden');
+                     toggleBtn.classList.remove('hidden');
+                 } else {
+                     sidebar.classList.remove('hidden');
+                     toggleBtn.classList.add('hidden');
+                 }
+             });
+
+             // Toggle da sidebar
+             document.getElementById('alternarSidebarBtn').addEventListener('click', () => {
+                 const sidebar = document.getElementById('barraLateralDesktop');
+                 sidebar.classList.toggle('hidden');
+             });
+         }
+    
+         // Funções de notificação
+         async function atualizarNotificacoes() {
+             try {
+                 const user = auth.getCurrentUser();
+                 if (!user) return;
+    
+                 // Buscar conversas com mensagens não lidas
+                 const conversas = await auth.buscarConversas(user.id);
+                 const totalNaoLidas = conversas.reduce((total, conversa) => total + conversa.mensagens_nao_lidas, 0);
+    
+                 // Atualizar badges de notificação
+                 const notificacaoDesktop = document.getElementById('notificacaoMensagens');
+                 const notificacaoMobile = document.getElementById('notificacaoMobile');
+    
+                 if (totalNaoLidas > 0) {
+                     notificacaoDesktop.textContent = totalNaoLidas;
+                     notificacaoDesktop.classList.remove('hidden');
+                     notificacaoMobile.textContent = totalNaoLidas;
+                     notificacaoMobile.classList.remove('hidden');
+                 } else {
+                     notificacaoDesktop.classList.add('hidden');
+                     notificacaoMobile.classList.add('hidden');
+                 }
+    
+                 console.log('🔔 Notificações atualizadas:', totalNaoLidas);
+             } catch (error) {
+                 console.error('❌ Erro ao atualizar notificações:', error);
+             }
+         }
+    
+         // Função para navegação
+         function navegarPara(url) {
+             console.log('🧭 Navegando para:', url);
+             window.location.href = url;
+         }
+    
+         function conectarWebSocket() {
+             const user = auth.getCurrentUser();
+             if (!user) return;
+    
+             // Conectar ao servidor Node.js na porta 3000
+             const wsUrl = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+                 ? 'ws://localhost:3000' 
+                 : `ws://${window.location.host}`;
+             
+             console.log('🔗 Tentando conectar WebSocket em:', wsUrl);
+             ws = new WebSocket(wsUrl);
+    
+             ws.onopen = () => {
+                 console.log('WebSocket conectado');
+                 // Autenticar usuário
+                 ws.send(JSON.stringify({
+                     type: 'auth',
+                     userId: user.id
+                 }));
+             };
+    
+             ws.onmessage = (event) => {
+                 try {
+                     const data = JSON.parse(event.data);
+                     if (data.type === 'new_message') {
+                         console.log('💬 Nova mensagem recebida via WebSocket');
+                         // Atualizar notificações quando receber nova mensagem
+                         atualizarNotificacoes();
+                     }
+                 } catch (error) {
+                     console.error('Erro ao processar mensagem WebSocket:', error);
+                 }
+             };
+    
+             ws.onclose = () => {
+                 console.log('WebSocket desconectado');
+                 // Tentar reconectar após 5 segundos
+                 setTimeout(conectarWebSocket, 5000);
+             };
+    
+             ws.onerror = (error) => {
+                 console.error('Erro no WebSocket:', error);
+             };
+         }
+    
+         async function carregarProfissionais() {
+             try {
+                 console.log('🔍 Carregando profissionais...');
+                 
+                 // Mostrar loading
+                 const container = document.getElementById('profissionaisContainer');
+                 container.innerHTML = `
+                     <div class="col-span-full flex items-center justify-center py-8">
+                         <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                         <span class="ml-2 text-gray-600">Carregando profissionais...</span>
+                     </div>
+                 `;
+                 
+                 const profissionais = await auth.buscarProfissionaisHome();
+                 console.log('📋 Profissionais recebidos:', profissionais);
+                 
+                 const resultTitle = document.getElementById('resultTitle');
+                 const resultCount = document.getElementById('resultCount');
+                 
+                 resultTitle.textContent = 'Profissionais em Destaque';
+                 resultCount.textContent = `(${profissionais.length} encontrados)`;
+                 
+                 if (profissionais.length === 0) {
+                     container.innerHTML = `
+                         <div class="col-span-full text-center py-8">
+                             <i class="fas fa-users text-gray-400 text-4xl mb-4"></i>
+                             <p class="text-gray-500">Nenhum profissional encontrado.</p>
+                         </div>
+                     `;
+                     return;
+                 }
+
+                 // Renderizar profissionais com dados validados
+                 container.innerHTML = profissionais.map(profissional => {
+                     // Validar e sanitizar dados
+                     const nome = profissional.nome || 'Profissional';
+                     const foto = profissional.foto && profissional.foto !== 'undefined' ? profissional.foto : null;
+                     const profissao = profissional.profissional?.profissao || 'Profissional';
+                     const areaAtuacao = profissional.profissional?.area_atuacao || null;
+                     const especialidades = profissional.profissional?.especialidades || [];
+                     const biografia = profissional.profissional?.biografia || null;
+                     
+                     return `
+                         <div class="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer" 
+                              onclick="abrirCardProfissional('${profissional._id}')">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center">
+                                    <div class="mr-4">
+                                        ${foto ? 
+                                            `<img src="${foto}" alt="${nome}" class="w-16 h-16 rounded-full object-cover border-2 border-blue-100" 
+                                                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                             <div class="bg-blue-100 p-3 rounded-full w-16 h-16 flex items-center justify-center hidden">
+                                                 <i class="fas fa-user text-blue-600 text-xl"></i>
+                                             </div>` :
+                                            `<div class="bg-blue-100 p-3 rounded-full w-16 h-16 flex items-center justify-center">
+                                                 <i class="fas fa-user text-blue-600 text-xl"></i>
+                                             </div>`
+                                        }
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-800">${nome}</h3>
+                                        <p class="text-sm text-gray-600">${profissao}</p>
+                                        ${areaAtuacao ? `<p class="text-xs text-gray-500">${areaAtuacao}</p>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                            ${especialidades.length > 0 ? 
+                                `<p class="text-sm text-gray-500 mb-4">${especialidades.map(esp => esp.nome).join(', ')}</p>` : ''}
+                            ${biografia ? 
+                                `<p class="text-sm text-gray-600 mb-4 line-clamp-2">${biografia}</p>` : ''}
+                            <div class="flex">
+                                <button 
+                                    onclick="event.stopPropagation(); abrirCardProfissional('${profissional._id}')"
+                                    class="w-full bg-gray-600 text-white py-2 px-4 rounded-lg hover:bg-gray-700 transition-colors text-sm">
+                                    <i class="fas fa-eye mr-2"></i>
+                                    Ver Perfil
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                 }).join('');
+
+             } catch (error) {
+                 console.error('❌ Erro ao carregar profissionais:', error);
+                 document.getElementById('profissionaisContainer').innerHTML = `
+                     <div class="col-span-full text-center py-8">
+                         <i class="fas fa-exclamation-triangle text-red-400 text-4xl mb-4"></i>
+                         <p class="text-red-500">Erro ao carregar profissionais.</p>
+                         <p class="text-sm text-gray-400 mt-2">${error.message}</p>
+                         <button onclick="carregarProfissionais()" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                             Tentar Novamente
+                         </button>
+                     </div>
+                 `;
+             }
+         }
+    
+         async function buscarProfissionais(query) {
+             try {
+                 const profissionais = await auth.buscarProfissionais(query);
+                 const container = document.getElementById('profissionaisContainer');
+                 const resultTitle = document.getElementById('resultTitle');
+                 const resultCount = document.getElementById('resultCount');
+                 
+                 resultTitle.textContent = 'Resultados da Busca';
+                 resultCount.textContent = `(${profissionais.length} encontrados)`;
+                 
+                 if (profissionais.length === 0) {
+                     container.innerHTML = `
+                         <div class="col-span-full text-center py-8">
+                             <i class="fas fa-search text-gray-400 text-4xl mb-4"></i>
+                             <p class="text-gray-500">Nenhum profissional encontrado para "${query}".</p>
+                             <p class="text-sm text-gray-400 mt-2">Tente buscar por outro termo.</p>
+                         </div>
+                     `;
+                     return;
+                 }
+    
+                 container.innerHTML = profissionais.map(profissional => `
+                     <div class="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer" 
+                          onclick="abrirCardProfissional('${profissional._id}')">
+                         <div class="flex items-center justify-between mb-4">
+                             <div class="flex items-center">
+                                 <div class="mr-4">
+                                     ${profissional.foto && profissional.foto !== 'undefined' ? 
+                                         `<img src="${profissional.foto}" alt="${profissional.nome}" class="w-16 h-16 rounded-full object-cover border-2 border-blue-100">` :
+                                         `<div class="bg-blue-100 p-3 rounded-full w-16 h-16 flex items-center justify-center">
+                                             <i class="fas fa-user text-blue-600 text-xl"></i>
+                                         </div>`
+                                     }
+                                 </div>
+                                 <div>
+                                     <h3 class="font-semibold text-gray-800">${profissional.nome}</h3>
+                                     <p class="text-sm text-gray-600">${profissional.profissional?.profissao || 'Profissional'}</p>
+                                     ${profissional.profissional?.area_atuacao ? 
+                                         `<p class="text-xs text-gray-500">${profissional.profissional.area_atuacao}</p>` : ''}
+                                 </div>
+                             </div>
+                         </div>
+                         ${profissional.profissional?.especialidades && profissional.profissional.especialidades.length > 0 ? 
+                             `<p class="text-sm text-gray-500 mb-4">${profissional.profissional.especialidades.map(esp => esp.nome).join(', ')}</p>` : ''}
+                         ${profissional.profissional?.biografia ? 
+                             `<p class="text-sm text-gray-600 mb-4 line-clamp-2">${profissional.profissional.biografia}</p>` : ''}
+                         <div class="flex">
+                             <button 
+                                 onclick="event.stopPropagation(); abrirCardProfissional('${profissional._id}')"
+                                 class="w-full bg-gray-600 text-white py-2 px-4 rounded-lg hover:bg-gray-700 transition-colors text-sm">
+                                 <i class="fas fa-eye mr-2"></i>
+                                 Ver Perfil
+                             </button>
+                         </div>
+                     </div>
+                 `).join('');
+    
+             } catch (error) {
+                 console.error('Erro ao buscar profissionais:', error);
+                 document.getElementById('profissionaisContainer').innerHTML = `
+                     <div class="col-span-full text-center py-8">
+                         <i class="fas fa-exclamation-triangle text-red-400 text-4xl mb-4"></i>
+                         <p class="text-red-500">Erro ao buscar profissionais.</p>
+                     </div>
+                 `;
+             }
+         }
+
+         // Funções para o card detalhado do profissional
+         let profissionalAtual = null;
+
+         async function abrirCardProfissional(profissionalId) {
+             try {
+                 console.log('🔍 Abrindo card do profissional:', profissionalId);
+                 
+                 // Validar ID do profissional
+                 if (!profissionalId || profissionalId === 'undefined' || profissionalId === 'null') {
+                     throw new Error('ID do profissional inválido');
+                 }
+                 
+                 // Mostrar modal e loading
+                 const modal = document.getElementById('profissionalModal');
+                 const loading = document.getElementById('modalLoading');
+                 const profile = document.getElementById('modalProfile');
+                 
+                 modal.classList.remove('hidden');
+                 loading.classList.remove('hidden');
+                 profile.classList.add('hidden');
+                 
+                 // Buscar dados completos do profissional
+                 const response = await fetch(`${auth.API_BASE_URL}/api/profissionais/match/${profissionalId}`, {
+                     method: 'GET',
+                     headers: {
+                         'Content-Type': 'application/json'
+                     }
+                 });
+
+                 if (!response.ok) {
+                     const errorData = await response.json();
+                     throw new Error(errorData.message || 'Erro ao buscar dados do profissional');
+                 }
+
+                 const profissional = await response.json();
+                 profissionalAtual = profissional;
+                 
+                 console.log('📋 Dados do profissional:', profissional);
+                 
+                 // Preencher dados no modal
+                 preencherModalProfissional(profissional);
+                 
+                 // Esconder loading e mostrar perfil
+                 loading.classList.add('hidden');
+                 profile.classList.remove('hidden');
+                 
+             } catch (error) {
+                 console.error('❌ Erro ao abrir card do profissional:', error);
+                 auth.showMessage(error.message || 'Erro ao carregar perfil do profissional', 'error');
+                 fecharModal();
+             }
+         }
+
+         function preencherModalProfissional(profissional) {
+             try {
+                 console.log('📝 Preenchendo modal com dados:', profissional);
+                 
+                 // Informações básicas
+                 document.getElementById('modalName').textContent = profissional.nome || 'Nome não informado';
+                 document.getElementById('modalProfissao').textContent = profissional.profissional?.profissao || 'Profissional';
+                 document.getElementById('modalAreaAtuacao').textContent = profissional.profissional?.area_atuacao || 'Não informado';
+                 document.getElementById('modalEmail').textContent = profissional.email || 'Email não informado';
+                 document.getElementById('modalBiografia').textContent = profissional.biografia || 'Biografia não informada.';
+                 
+                 // Foto de perfil
+                 const profilePhoto = document.getElementById('modalProfilePhoto');
+                 if (profissional.foto && profissional.foto !== 'undefined') {
+                     profilePhoto.src = profissional.foto;
+                 } else {
+                     profilePhoto.src = 'assets/images/proflogo.png';
+                 }
+                 
+                 // Informações profissionais
+                 document.getElementById('modalExperiencia').textContent = profissional.profissional?.experiencia || 'Não informado';
+                 document.getElementById('modalLocalTrabalho').textContent = profissional.profissional?.local_trabalho || 'Não informado';
+                 document.getElementById('modalLocalEstudo').textContent = profissional.profissional?.local_estudo || 'Não informado';
+                 
+                 // Certificados
+                 const certificadosContainer = document.getElementById('modalCertificados');
+                 if (profissional.profissional?.certificados && Array.isArray(profissional.profissional.certificados) && profissional.profissional.certificados.length > 0) {
+                     certificadosContainer.innerHTML = profissional.profissional.certificados.map(cert => `
+                         <div class="certificate-item interactive-element">
+                             <img src="${cert.foto || 'assets/images/proflogo.png'}" alt="${cert.nome || 'Certificado'}" class="certificate-image">
+                             <p class="certificate-name">${cert.nome || 'Certificado'}</p>
+                             ${cert.data_emissao ? `<p class="certificate-date">${new Date(cert.data_emissao).toLocaleDateString()}</p>` : ''}
+                         </div>
+                     `).join('');
+                 } else {
+                     certificadosContainer.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">Nenhum certificado cadastrado.</p>';
+                 }
+                 
+                 console.log('✅ Modal preenchido com sucesso');
+             } catch (error) {
+                 console.error('❌ Erro ao preencher modal:', error);
+                 auth.showMessage('Erro ao exibir dados do profissional', 'error');
+             }
+         }
+
+         async function contactarProfissional() {
+             try {
+                 if (!profissionalAtual) {
+                     throw new Error('Profissional não selecionado');
+                 }
+
+                 console.log('💬 Enviando convite para profissional:', profissionalAtual.nome);
+                 
+                 // Mostrar loading no botão
+                 const contactarBtn = document.getElementById('contactarBtn');
+                 const originalText = contactarBtn.innerHTML;
+                 contactarBtn.innerHTML = '<i class="fas fa-spinner fa-spin spinner"></i>Enviando convite...';
+                 contactarBtn.disabled = true;
+                 contactarBtn.classList.add('btn-loading');
+
+                 // Criar conversa e enviar convite
+                 const user = auth.getCurrentUser();
+                 if (!user) {
+                     throw new Error('Usuário não logado');
+                 }
+
+                 // Criar conversa
+                 const conversaResponse = await fetch(`${auth.API_BASE_URL}/api/conversas`, {
+                     method: 'POST',
+                     headers: {
+                         'Content-Type': 'application/json'
+                     },
+                     body: JSON.stringify({
+                         participante1_id: user.id,
+                         participante2_id: profissionalAtual._id
+                     })
+                 });
+
+                 if (!conversaResponse.ok) {
+                     throw new Error('Erro ao criar conversa');
+                 }
+
+                 const conversa = await conversaResponse.json();
+                 console.log('✅ Conversa criada:', conversa);
+
+                 // Enviar convite inicial
+                 const conviteInicial = `Olá ${profissionalAtual.nome}! Gostaria de entrar em contato com você para discutir sobre seus serviços. Aguardo seu retorno!`;
+                 
+                 const mensagemResponse = await fetch(`${auth.API_BASE_URL}/api/mensagens`, {
+                     method: 'POST',
+                     headers: {
+                         'Content-Type': 'application/json'
+                     },
+                     body: JSON.stringify({
+                         conversa_id: conversa.conversa_id || conversa._id,
+                         remetente_id: user.id,
+                         conteudo: conviteInicial
+                     })
+                 });
+
+                 if (!mensagemResponse.ok) {
+                     throw new Error('Erro ao enviar convite');
+                 }
+
+                 console.log('✅ Convite enviado com sucesso');
+                 
+                 // Fechar modal e mostrar sucesso
+                 fecharModal();
+                 auth.showMessage('Convite enviado com sucesso! O profissional receberá sua mensagem.', 'success');
+
+             } catch (error) {
+                 console.error('❌ Erro ao enviar convite:', error);
+                 auth.showMessage('Erro ao enviar convite', 'error');
+                 
+                 // Restaurar botão
+                 const contactarBtn = document.getElementById('contactarBtn');
+                 contactarBtn.innerHTML = '<i class="fas fa-paper-plane"></i>Enviar Convite';
+                 contactarBtn.disabled = false;
+                 contactarBtn.classList.remove('btn-loading');
+             }
+         }
+
+         function fecharModal() {
+             const modal = document.getElementById('profissionalModal');
+             modal.classList.add('hidden');
+             profissionalAtual = null;
+         }
+
+         // Event listeners para o modal
+         document.addEventListener('DOMContentLoaded', () => {
+             // Fechar modal ao clicar no X
+             document.getElementById('closeModal').addEventListener('click', fecharModal);
+             
+             // Fechar modal ao clicar fora dele
+             document.getElementById('profissionalModal').addEventListener('click', (e) => {
+                 if (e.target.id === 'profissionalModal') {
+                     fecharModal();
+                 }
+             });
+             
+             // Botão contactar
+             document.getElementById('contactarBtn').addEventListener('click', contactarProfissional);
+             
+             // Fechar modal com ESC
+             document.addEventListener('keydown', (e) => {
+                 if (e.key === 'Escape') {
+                     fecharModal();
+                 }
+             });
+         });
+
+        // Inicializar quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Página Home carregada');
+            inicializarHome();
+        });
+
+        // Event listeners para mudanças de usuário
+        window.addEventListener('userUpdated', function(event) {
+            console.log('👤 Usuário atualizado:', event.detail.user.nome);
+            document.getElementById('userName').textContent = event.detail.user.nome;
+        });
+
+        window.addEventListener('userLoggedOut', function() {
+            console.log('🚪 Usuário deslogado, redirecionando...');
+            window.location.href = '/';
+        });
+     </script>
+ </body>
+ 
+ </html>

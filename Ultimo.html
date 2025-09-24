@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada Finalizada!</title>
+    <link rel="stylesheet" href="/src/view/assets/css/Ultimo.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/view/assets/css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card card-final" id="card-final">
+            <div class="container-progresso">
+                <div class="barra-progresso" style="width: 100%;"></div>
+                <span class="texto-progresso">3/3</span>
+            </div>
+
+            <h1 class="titulo-principal">Sua jornada está completa! 🎉</h1>
+            
+            <p class="mensagem-conclusao">
+                Bem-vindo ao WorkUp! Conecte-se e prospere.
+            </p>
+<a href="index.html">
+            <button id="botao-finalizar" class="botao-acao">Acessar WorkUp</button>
+        </div>
+    </div>
+</a>
+
+<script src="assets/js/auth.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Verificar se usuário NÃO está logado (para páginas de conclusão)
+        if (!auth.requireGuest()) {
+            return; // Redirecionamento já foi feito
+        }
+    });
+</script>
+</body>
+</html>
