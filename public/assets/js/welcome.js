@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (continueButton) {
         continueButton.addEventListener('click', () => {
             introCard.style.animation = 'fadeOut 0.6s ease-in forwards';
-            setTimeout(() => window.location.href = 'Prox.html', 600);
+            setTimeout(() => window.location.href = 'onboarding-step-2.html', 600);
         });
     }
 });

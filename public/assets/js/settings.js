@@ -30,8 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
             sidebar.style.left = '-260px';
         }
     });
-
-    // --- Tema Claro/Escuro ---
     const themeToggle = document.getElementById('theme-toggle');
     const currentTheme = localStorage.getItem('theme');
     if (currentTheme === 'dark') {
@@ -48,8 +46,6 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('theme', 'light');
         }
     });
-
-    // --- Tamanho da Fonte ---
     const fontDecrease = document.getElementById('font-decrease');
     const fontIncrease = document.getElementById('font-increase');
     const fontDisplay = document.getElementById('font-size-display');
@@ -89,8 +85,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     updateFont();
-
-    // --- Idioma ---
     const languageSelect = document.getElementById('language-select');
     const savedLang = localStorage.getItem('language');
     if (savedLang) languageSelect.value = savedLang;
@@ -100,8 +94,6 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('language', selected);
         console.log(`Idioma alterado para: ${selected}`);
     });
-
-    // --- Excluir Conta ---
     const deleteBtn = document.getElementById('delete-account-btn');
     const modal = document.getElementById('delete-confirmation-modal');
     const confirmBtn = document.getElementById('confirm-delete-btn');

@@ -106,8 +106,8 @@ app.use(session({
 app.use(passport.initialize());
 app.use(passport.session());
 
-// Servir arquivos estáticos da pasta correta de views
-app.use(express.static(path.join(__dirname, 'view')));
+const publicDirectory = path.join(__dirname, '..', 'public');
+app.use(express.static(publicDirectory));
 
 //                Configuração OAuth com Passport 
 
@@ -157,7 +157,7 @@ passport.use(new GoogleStrategy({
             return done(null, user);
         }
 
-        // Criar novo usuário temporário (será completado na página contas.html)
+        // Criar novo usuário temporário (será completado na página account-type.html)
         const tempUserData = {
             _id: profile.id, // Adicionar _id para compatibilidade com serializeUser
             id: profile.id,
@@ -211,7 +211,7 @@ passport.use(new FacebookStrategy({
             return done(null, user);
         }
 
-        // Criar novo usuário temporário (será completado na página contas.html)
+        // Criar novo usuário temporário (será completado na página account-type.html)
         const tempUserData = {
             _id: profile.id, // Adicionar _id para compatibilidade com serializeUser
             id: profile.id,
@@ -234,35 +234,35 @@ passport.use(new FacebookStrategy({
 
 //          Rotas de Páginas 
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'view', 'index.html'));
+    res.sendFile(path.join(publicDirectory, 'index.html'));
 });
 
 app.get('/cadastro', (req, res) => {
-    res.sendFile(path.join(__dirname, 'view', 'cadastro.html'));
+    res.sendFile(path.join(publicDirectory, 'register.html'));
 });
 
 app.get('/home', (req, res) => {
-    res.sendFile(path.join(__dirname, 'view', 'Home.html'));
+    res.sendFile(path.join(publicDirectory, 'home.html'));
 });
 
 app.get('/mensagens', (req, res) => {
-    res.sendFile(path.join(__dirname, 'view', 'mensagens.html'));
+    res.sendFile(path.join(publicDirectory, 'messages.html'));
 });
 
 app.get('/perfil', (req, res) => {
-    res.sendFile(path.join(__dirname, 'view', 'perfil.html'));
+    res.sendFile(path.join(publicDirectory, 'profile.html'));
 });
 
 app.get('/configuracoes', (req, res) => {
-    res.sendFile(path.join(__dirname, 'view', 'configuracoes.html'));
+    res.sendFile(path.join(publicDirectory, 'settings.html'));
 });
 
 app.get('/match', (req, res) => {
-    res.sendFile(path.join(__dirname, 'view', 'MATCH.html'));
+    res.sendFile(path.join(publicDirectory, 'match.html'));
 });
 
 app.get('/contas', (req, res) => {
-    res.sendFile(path.join(__dirname, 'view', 'contas.html'));
+    res.sendFile(path.join(publicDirectory, 'account-type.html'));
 });
 
 //     Rotas OAuth 
@@ -319,7 +319,7 @@ app.get('/api/auth/facebook/callback',
                 return res.redirect('/home');
             }
             
-            // Se é novo usuário ou não selecionou tipo de conta, ir para contas.html
+            // Se é novo usuário ou não selecionou tipo de conta, ir para account-type.html
             if (req.user.first_login || !req.user._id) {
                 console.log('✅ Novo usuário ou primeiro login, redirecionando para seleção de conta');
                 return res.redirect('/oauth-success?provider=facebook');
@@ -1246,8 +1246,6 @@ app.put('/api/usuarios/perfil/:id', async (req, res) => {
         res.status(500).json({ error: 'Erro interno do servidor' });
     }
 });
-
-// ----- WebSocket -----
 const clients = new Map();
 const matchPool = {};
 

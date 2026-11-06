@@ -7,7 +7,7 @@
     <title>WorkUp - Perfil</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="assets/css/home.css">
-    <link rel="stylesheet" href="assets/css/perfil.css">
+    <link rel="stylesheet" href="assets/css/profile.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
         integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -23,16 +23,16 @@
         <div class="container-logo-sidebar">
             <div class="flex justify-center items-center">
                 <div class="bg-[#1877F2] p-3 rounded-full">
-                    <img src="assets/images/logo_semfundo.png" class="w-8 h-8 rounded-full" />
+                    <img src="assets/images/logo-transparent.png" class="w-8 h-8 rounded-full" />
                 </div>
             </div>
             <h1 class="texto-logo-sidebar">WORKUP</h1>
             <nav class="space-y-2">
-                <a href="Home.html" class="item-navegacao-sidebar" onclick="navegarPara('/home')">
+                <a href="home.html" class="item-navegacao-sidebar" onclick="navegarPara('/home')">
                     <i class="fas fa-home"></i>
                     <span>Início</span>
                 </a>
-                <a href="mensagens.html" class="item-navegacao-sidebar" onclick="navegarPara('/mensagens')">
+                <a href="messages.html" class="item-navegacao-sidebar" onclick="navegarPara('/mensagens')">
                     <i class="fas fa-paper-plane"></i>
                     <span>Mensagens</span>
                 </a>
@@ -40,11 +40,11 @@
                     <i class="fas fa-user"></i>
                     <span>Perfil</span>
                 </a>
-                <a href="configuracoes.html" class="item-navegacao-sidebar" onclick="navegarPara('/configuracoes')">
+                <a href="settings.html" class="item-navegacao-sidebar" onclick="navegarPara('/configuracoes')">
                     <i class="fas fa-cog"></i>
                     <span>Configurações</span>
                 </a>
-                <a href="Carregamento.html" class="item-navegacao-sidebar" id="logoutBtn">
+                <a href="loading.html" class="item-navegacao-sidebar" id="logoutBtn">
                     <i class="fas fa-sign-out-alt"></i>
                     <span>Sair</span>
                 </a>
@@ -78,7 +78,7 @@
                 <div id="profile-display" class="bg-white rounded-lg shadow-sm p-6">
                     <div class="flex items-center mb-6">
                         <div class="relative">
-                            <img id="profile-photo-display" src="assets/images/proflogo.png" alt="Foto de perfil" 
+                            <img id="profile-photo-display" src="assets/images/profile-placeholder.png" alt="Foto de perfil"
                                  class="w-24 h-24 rounded-full object-cover border-4 border-blue-100">
                             <div class="absolute bottom-0 right-0 bg-blue-600 text-white rounded-full p-2">
                                 <i class="fas fa-user text-sm"></i>
@@ -257,7 +257,7 @@
     </div>
 
     <script src="assets/js/auth.js"></script>
-    <script src="assets/js/perfil.js"></script>
+    <script src="assets/js/profile.js"></script>
     
     <script>
         // Função para navegação

@@ -35,8 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let resultadoDiv = null;
     let loadingDiv = null;
     let ws = null;
-
-    // --- Conexão WebSocket ---
     function conectarWebSocket() {
         // Conectar ao servidor Node.js na porta 3000
         const wsUrl = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
@@ -78,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }));
                     
                     // Redireciona para a tela de match
-                    window.location.href = 'MATCH.html';
+                    window.location.href = 'match.html';
                 }
             } catch (error) {
                 console.error('❌ Erro ao processar mensagem WebSocket:', error);
@@ -103,8 +101,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Iniciar conexão WebSocket
     conectarWebSocket();
-
-    // --- Lógica de Interface (botões) ---
     categorias.forEach(btn => {
         btn.addEventListener('click', () => {
             // Remove seleção anterior

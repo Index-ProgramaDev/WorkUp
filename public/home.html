@@ -6,15 +6,15 @@
      <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
      <title>WorkUp - Seja Bem-vindo!</title> 
      <script src="https://cdn.tailwindcss.com"></script> 
-     <link rel="stylesheet" href="/src/view/assets/css/home.css">
-     <link rel="stylesheet" href="/src/view/assets/css/profissional-modal.css"> 
+     <link rel="stylesheet" href="/assets/css/home.css">
+     <link rel="stylesheet" href="/assets/css/professional-modal.css">
      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" 
          integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" 
          crossorigin="anonymous" referrerpolicy="no-referrer" /> 
      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"> 
      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" 
          crossorigin="anonymous" referrerpolicy="no-referrer" /> 
-     <link rel="stylesheet" href="/src/view/assets/css/responsive.css">
+     <link rel="stylesheet" href="/assets/css/responsive.css">
 </head> 
 
  <body class="flex flex-col lg:flex-row min-h-screen"> 
@@ -23,7 +23,7 @@
          <div class="container-logo-sidebar"> 
              <div class="flex justify-center items-center"> 
                  <div class="bg-[#1877F2] p-3 rounded-full"> 
-                     <img src="/src/view/assets/images/logo_semfundo.png" class="w-8 h-8 rounded-full" /> 
+                     <img src="/assets/images/logo-transparent.png" class="w-8 h-8 rounded-full" />
                  </div> 
              </div> 
              <h1 class="texto-logo-sidebar">WORKUP</h1> 
@@ -32,16 +32,16 @@
                      <i class="fas fa-home"></i> 
                      <span>Início</span> 
                  </a> 
-                 <a href="mensagens.html" class="item-navegacao-sidebar" onclick="navegarPara('/mensagens')"> 
+                 <a href="messages.html" class="item-navegacao-sidebar" onclick="navegarPara('/mensagens')">
                      <i class="fas fa-paper-plane"></i> 
                      <span>Mensagens</span> 
                      <span id="notificacaoMensagens" class="bg-red-500 text-white text-xs rounded-full px-2 py-1 ml-auto hidden">0</span> 
                  </a> 
-                 <a href="#" class="item-navegacao-sidebar" onclick="navegarPara('perfil.html')"> 
+                 <a href="#" class="item-navegacao-sidebar" onclick="navegarPara('profile.html')">
                      <i class="fas fa-user"></i> 
                      <span>Perfil</span> 
                  </a> 
-                 <a href="configuracoes.html" class="item-navegacao-sidebar" onclick="navegarPara('/configuracoes')"> 
+                 <a href="settings.html" class="item-navegacao-sidebar" onclick="navegarPara('/configuracoes')">
                      <i class="fas fa-cog"></i> 
                      <span>Configurações</span> 
                  </a> 
@@ -114,7 +114,7 @@
                  <h2 class="text-center text-xl font-bold text-white mb-6">
                      Buscar Profissional por Matches
                  </h2>
-                 <a href="/src/view/filtro.html">
+                 <a href="/filter.html">
                  <button 
                      class="w-full py-3 px-6 rounded-full 
                             text-white font-semibold text-lg
@@ -153,7 +153,7 @@
                                  <!-- Informações Básicas -->
                                  <div class="flex items-start space-x-6 mb-8">
                                      <div class="profissional-photo">
-                                         <img id="modalProfilePhoto" src="assets/images/proflogo.png" 
+                                         <img id="modalProfilePhoto" src="assets/images/profile-placeholder.png"
                                               alt="Foto do profissional" 
                                               class="w-32 h-32 rounded-full object-cover border-4 border-blue-100">
                                          <div class="verification-badge">
@@ -635,7 +635,7 @@
                  if (profissional.foto && profissional.foto !== 'undefined') {
                      profilePhoto.src = profissional.foto;
                  } else {
-                     profilePhoto.src = 'assets/images/proflogo.png';
+                     profilePhoto.src = 'assets/images/profile-placeholder.png';
                  }
                  
                  // Informações profissionais
@@ -648,7 +648,7 @@
                  if (profissional.profissional?.certificados && Array.isArray(profissional.profissional.certificados) && profissional.profissional.certificados.length > 0) {
                      certificadosContainer.innerHTML = profissional.profissional.certificados.map(cert => `
                          <div class="certificate-item interactive-element">
-                             <img src="${cert.foto || 'assets/images/proflogo.png'}" alt="${cert.nome || 'Certificado'}" class="certificate-image">
+                             <img src="${cert.foto || 'assets/images/profile-placeholder.png'}" alt="${cert.nome || 'Certificado'}" class="certificate-image">
                              <p class="certificate-name">${cert.nome || 'Certificado'}</p>
                              ${cert.data_emissao ? `<p class="certificate-date">${new Date(cert.data_emissao).toLocaleDateString()}</p>` : ''}
                          </div>

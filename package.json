@@ -2,7 +2,7 @@
   "name": "wokeup",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server/index.js",
   "dependencies": {
     "accepts": "^2.0.0",
     "bcrypt": "^6.0.0",
@@ -92,6 +92,7 @@
     "xtend": "^4.0.2"
   },
   "scripts": {
+    "start": "node server/index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

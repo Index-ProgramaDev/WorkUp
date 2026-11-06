@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (botaoContinuar) {
         botaoContinuar.addEventListener('click', () => {
             cardDestaque.style.animation = 'fadeOut 0.6s ease-in forwards';
-            setTimeout(() => window.location.href = 'Ultimo.html', 600);
+            setTimeout(() => window.location.href = 'onboarding-step-3.html', 600);
         });
     }
 });

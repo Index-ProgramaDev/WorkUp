@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     email: user.email || 'Email não disponível',
                     tipo_usuario: user.tipo_usuario || 'comum',
                     biografia: 'Biografia não disponível',
-                    foto: user.foto || 'assets/images/proflogo.png'
+                    foto: user.foto || 'assets/images/profile-placeholder.png'
                 });
             }
         }
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (profileData.foto && profileData.foto !== 'undefined') {
             profilePhotoDisplay.src = profileData.foto;
         } else {
-            profilePhotoDisplay.src = 'assets/images/proflogo.png';
+            profilePhotoDisplay.src = 'assets/images/profile-placeholder.png';
         }
 
         // Informações profissionais (apenas para profissionais)
